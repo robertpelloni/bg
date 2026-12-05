@@ -1,2 +1,6 @@
 # Jules AI session logs (auto-generated, not needed in repo)
 .jules/sessions/
+
+# Python bytecode (never track)
+*.pyc
+__pycache__/
