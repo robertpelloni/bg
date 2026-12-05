@@ -4,3 +4,11 @@
 # Python bytecode (never track)
 *.pyc
 __pycache__/
+
+# Generated artifacts
+.pi-lens/cache/
+**/.pi-lens/cache/
+
+# JVM crash dumps
+hs_err_pid*.log
+replay_pid*.log
