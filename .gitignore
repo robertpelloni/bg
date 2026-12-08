@@ -1,2 +1,18 @@
 # Jules AI session logs (auto-generated, not needed in repo)
 .jules/sessions/
+
+# Python bytecode (never track)
+*.pyc
+__pycache__/
+
+# Generated artifacts
+.pi-lens/cache/
+**/.pi-lens/cache/
+
+# JVM crash dumps
+hs_err_pid*.log
+replay_pid*.log
+
+# Tool caches — never track (chunkhound code-index DB; its git objects were pruned,
+# breaking tree-building until untracked — see docs restructure 2026-12-08)
+.chunkhound/

@@ -56,7 +56,11 @@ submodule (most active: `bobsgameweb/`).
 
 ## Status
 
-Active, messy, single-developer + AI-bot workspace (last commit
-2026-11-08, submodule re-pins). The game itself is Robert Pelloni's
 long-running project ("bob's game", aka "ok"); this repo is where its
 codebases are being consolidated and ported, not a release artifact.
+
+**The actively-developed build is `bobsgameweb`** (canonical decision 2026-11-19):
+a TypeScript/PixiJS v8 engine deployed live at `https://bobsgame.com`. The C++ and
+Java engines are frozen port sources. The product version lives in
+**`bobsgameweb/VERSION.md`** (currently `v3.1.11`) — the `2.1.x` number above is the
+retired workspace-bundle line. **Start with [`DOCUMENTATION_INDEX.md`](DOCUMENTATION_INDEX.md).**

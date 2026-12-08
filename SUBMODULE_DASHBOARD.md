@@ -1,5 +1,9 @@
 # Submodule Dashboard & Architecture Tree
 
+> **📜 HISTORICAL (2026-04-29).** Reference-library submodule map. For the current
+> repo + submodule topology see **`bobsgameweb/STRUCTURAL_MAP.md`** (canonical) and
+> **`DOCUMENTATION_INDEX.md`**. Kept for background.
+
 **Last Updated:** 2026-04-29
 
 ## Overview

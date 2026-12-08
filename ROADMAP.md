@@ -1,5 +1,10 @@
 # ROADMAP: bob's game — The Ultimate Omni-Engine
 
+> **Umbrella roadmap (historical).** The active roadmap is **`bobsgameweb/ROADMAP.md`**.
+> Product version is canonical at **`bobsgameweb/VERSION.md`** (`v3.1.11`) — the `2.1.x`
+> line referenced below is the **retired** workspace-bundle numbering. See
+> `DOCUMENTATION_INDEX.md`.
+
 ## Current Version: 2.1.100 | Status: Active Development
 
 > 2026-11-13: Dashboard consolidation audited — all 42 scenes are either on
@@ -8,7 +13,9 @@
 > both local servers (AI proxy 8080 + WS game server 6065) including Quit.
 > Details in `HANDOFF.md`; open runtime blockers in `TODO.md`.
 
-## Current Version: 2.1.96 | Status: Active Development
+<!-- Duplicate "Current Version" header below removed — retained text is the
+     older 2.1.96 phase record; superseded by the 2.1.100 header above. -->
+~~## Current Version: 2.1.96 | Status: Active Development~~
 
 
 ---

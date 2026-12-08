@@ -1,5 +1,10 @@
 # TODO List — bob's game Omni-Engine
 
+> **Umbrella task log (historical).** The active TODO is **`bobsgameweb/TODO.md`**.
+> Product version is canonical at **`bobsgameweb/VERSION.md`** (`v3.1.11`) — the `2.1.x`
+> line referenced below is the **retired** workspace-bundle numbering. See
+> `DOCUMENTATION_INDEX.md`.
+
 **Last Updated**: 2026-11-13 | **Version**: 2.1.100
 
 ---
@@ -22,7 +27,9 @@
 - [x] **Demo-battle defeat unreachable**: enemy retuned 2026-11-14 (HP 90, ATK 17 → ~11/hit unblocked, 5 blocked). Verified live: defend-spam run reached HP 0/100 and auto-exited to the dashboard; winning now needs magic, heals, or crits.
 - [x] **World pause menu keyboard + Quit to Menu** (fixed and live-verified 2026-11-13): pause menu now has arrow+Enter navigation shared with the mouse handler; Enter is read before the consuming input pass; `Scene.onExit` removes the container before `destroy()`; `Camera.updateContainer` skips destroyed containers (the actual black-screen root cause). Verified on prod: Esc → ▼▼▼ → Enter → dashboard, zero page errors. Note: CDP-synthesized mouse clicks still never fired Pixi handlers in headless testing — real-mouse behavior of the pause buttons is inferred from the shared `activatePauseOption` handler, not independently confirmed.
 
-**Last Updated**: 2026-07-08 | **Version**: 2.1.96
+<!-- Duplicate "Last Updated" header below removed — retained text is the
+     older 2.1.96 phase record; superseded by the 2.1.100 header above. -->
+~~**Last Updated**: 2026-07-08 | **Version**: 2.1.96~~
 
 
 ---

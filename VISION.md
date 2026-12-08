@@ -1,5 +1,11 @@
 # VISION: bob's game — The Ultimate Omni-Engine
 
+> **📌 READ FIRST — Canonical Build Decision (2026-11-19):** **`bobsgameweb`
+> (TypeScript / PixiJS v8) is THE bob's game build.** C++ (`okgame`) and Java
+> (`bobsgameonlinejava`) are **frozen port sources** — no parallel engine development.
+> The product vision lives in **`bobsgameweb/VISION.md`**; this file carries the
+> workspace-level Omni-Engine ambition and strategy. See `DOCUMENTATION_INDEX.md`.
+
 ## The Dream
 
 **bob's game** is not just a game. It is the **Omni-Engine** — a massively multiplayer game creation platform that transcends the boundaries between engine, editor, and game. The player plays games *inside* the game (on the "nD" virtual handheld console), creates games *with* the game (using built-in editors), and shares games *through* the game (via an online community hub).
@@ -30,15 +36,27 @@ The Omni-Engine aims to be a **strict superset** of six major 2D game engines:
 
 ## Technical Architecture
 
-### Three-Platform Deterministic Core
+> **Canonical strategy (2026-11-19, Robert Pelloni): `bobsgameweb` is THE bob's game.**
+> The TypeScript/PixiJS v8 web engine is the only actively-developed engine and the only
+> build shipped to production (`https://bobsgame.com`). The C++ (`okgame`) and Java
+> (`bobsgameonlinejava`) engines are **frozen port sources** — mined for logic to port
+> into the web build. **No parallel engine development continues in them.**
+>
+> For the full product vision, see **`bobsgameweb/VISION.md`** (canonical).
 
-| Platform | Language | Rendering | Audio | Networking |
-|---|---|---|---|---|
-| **Desktop (okgame)** | C++20 | SDL3 + Vulkan/OpenGL | libopenmpt + OpenAL | TCP/UDP P2P + WebSocket |
-| **Desktop (Java)** | Java 21 | LibGDX | libopenmpt + OpenAL | Netty TCP |
-| **Web (bobsgameweb)** | TypeScript 5+ | PixiJS v8 (WebGPU) | Web Audio API | Socket.io + WebRTC P2P |
+### Engine Roles
 
-Every RNG tick, piece rotation, physics step, and entity behavior must produce **identical results** across all three platforms. This enables cross-platform multiplayer, deterministic replays, and AI training.
+| Engine | Language | Role | Status |
+|---|---|---|---|
+| **bobsgameweb** | TypeScript 5+ / PixiJS v8 (WebGPU) | **THE bob's game** — the one build | ✅ Active, deployed to `bobsgame.com` |
+| **okgame** | C++20 / SDL3 | Port source (native reference) | 🔒 Frozen |
+| **bobsgameonlinejava** | Java 21 / LibGDX | Port source (original v8830 logic) | 🔒 Frozen |
+
+Historically, the vision called for a **deterministic three-platform core** (identical RNG,
+rotation, physics across all three) to enable cross-platform multiplayer. That goal is
+**retired**: with the web build as canonical, determinism is now a property of the single
+web engine (needed for **replays, rollback netcode, and AI training**), and the legacy
+engines serve only as correctness references during porting.
 
 ### Web Engine Stack (187 Modules, 16 Subsystems)
 

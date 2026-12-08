@@ -1,5 +1,10 @@
 # PROJECT_MEMORY: bob's game Omni-Workspace
 
+> **📜 HISTORICAL.** This is an older narrative summary. Its version references
+> (`v2.1.98`) are the **retired** workspace-bundle line and its status is stale.
+> For current direction see **`DOCUMENTATION_INDEX.md`**, **`VISION.md`**, and
+> **`bobsgameweb/VERSION.md`** (canonical product version `v3.1.11`). Kept for background.
+
 ## 1. Core Architecture & Vision
 The "bob's game" repository is a colossal monorepo representing an ambitious "Omni-Engine." It serves not only as a game engine for the titular puzzle game but also as an overarching meta-ecosystem (the "nD" virtual console concept) that allows for game emulation, massive multiplayer interaction, and an integrated development environment.
 *   **The Vision:** To build an Omni-Engine that is a strict superset of 6 major game engines (Defold, LÖVE, Phaser, Construct, GameMaker, RPG Maker), capable of doing everything they do but natively intertwined.
