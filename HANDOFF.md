@@ -1,6 +1,6 @@
-﻿# HANDOFF: bob's game Omni-Workspace
+# HANDOFF: bob's game Omni-Workspace
 **Last Updated**: 2026-12-10
-**Version**: 2.1.100 (umbrella) / bobsgameweb **v3.1.56** (product version lives only in `bobsgameweb/VERSION.md`)
+**Version**: 2.1.100 (umbrella) / bobsgameweb **v3.1.57** (product version lives only in `bobsgameweb/VERSION.md`)
 **Session agent**: MiMo / fleet autopilot in C:\Users\hyper\workspace\bg
 
 ## Session Summary — 2026-12-10 (MiMo resume after Pi quota death)
@@ -15,7 +15,7 @@
 - Removed tracked junk already gone from disk (`.chunkhound/db`, `.pi/tasks/...`, `_Project.txt`, `metamcp.db`) and the leftover `steamworks_sdk_164` tree (binary SDK zip + extracted tools).
 
 ### bobsgameweb (product) — current truth
-- **Product version**: `v3.1.56` in `bobsgameweb/VERSION.md` only. Root `bg/VERSION.md` `2.1.100` is the retired workspace-bundle line.
+- **Product version**: `v3.1.57` in `bobsgameweb/VERSION.md` only. Root `bg/VERSION.md` `2.1.100` is the retired workspace-bundle line.
 - **THE bob's game** = `bobsgameweb` (decision 2026-11-19). `okgame` (C++) and `bobsgameonlinejava` (Java) are **frozen port sources**.
 - Last shipped work (Pi, 2026-12-05→12-10): Daily Challenge, UIVariants A/B harness (dashboard grid/list/comfortable + leaderboard podium/list/bars), LanceDB deploy-leak fix (`server-data/lancedb` + `stripServerData()`), `scripts/run-tests.mjs` CPU-adaptive parallel runner (`fd054c5c`).
 - Full unit suite green: **1880 passed, 0 failed, 43/43 suites**.
@@ -60,7 +60,7 @@ All wired into game loop except #7 (BQt Native Bridge — C++ side effort).
 ### Key Findings
 - TypeScript tests run via npx tsx (not vitest) — custom assert helpers in src/__tests__/
 - Run all tests: `node scripts/run-tests.mjs` (parallel; bash `scripts/run-tests.sh` is the older wrapper)
-- Full suite: 1,808+ tests, 0 failures across 38+ suites (now 1880 / 43 suites as of v3.1.56)
+- Full suite: 1,808+ tests, 0 failures across 38+ suites (now 1880 / 43 suites as of v3.1.57)
 - Root repo (bg) steamworks SDK objects were the `git status` walk failure — fixed 2026-12-10 (see above), not a re-clone.
 **Last Updated**: 2026-07-08
 **Version**: 2.1.96
