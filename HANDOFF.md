@@ -1,9 +1,67 @@
-# HANDOFF: bob's game Omni-Workspace
-**Last Updated**: 2026-11-13
-**Version**: 2.1.100 (umbrella) / bobsgameweb 3.0.34 (local, uncommitted WIP) / production 3.0.10
-**Session agent**: muse-wonder-1.0 in Muse Code in C:\Users\hyper\workspace\bg on laptop
+﻿# HANDOFF: bob's game Omni-Workspace
+**Last Updated**: 2026-12-10
+**Version**: 2.1.100 (umbrella) / bobsgameweb **v3.1.56** (product version lives only in `bobsgameweb/VERSION.md`)
+**Session agent**: MiMo / fleet autopilot in C:\Users\hyper\workspace\bg
+
+## Session Summary — 2026-12-10 (MiMo resume after Pi quota death)
+
+### Git sanitization (root `bg`)
+- Root cause of `git status` failure was **NOT** repo-wide corruption and does **not** need a re-clone of `bg.git`.
+- Nested `okgame/lib/SDL_image/external/jpeg` HEAD commit (`191c46e8`) was missing from its object store (`cat-file: could not get object info`). Fetched `v10-SDL` from `https://github.com/libsdl-org/jpeg.git`; HEAD object restored.
+- Pruned two stale `packed-refs` entries in that module (`origin/v9e-SDL`, `origin/v9f-SDL`) pointing at missing objects.
+- Removed abandoned `okgame/.git/index.lock` (0 bytes, 2026-12-04).
+- `git status` now works at `bg`, `okgame`, `SDL_image`, and `external/jpeg`.
+- Recorded submodule pins that were already on disk: `bobsgameweb` -> `fd054c5c`, `okgame` -> `f35fc5d5` (local frozen-port compile-fix commits; 30 local vs 85 origin — do not force-reset), `references/editors/Pixelorama` -> `231eb82a`.
+- Removed tracked junk already gone from disk (`.chunkhound/db`, `.pi/tasks/...`, `_Project.txt`, `metamcp.db`) and the leftover `steamworks_sdk_164` tree (binary SDK zip + extracted tools).
+
+### bobsgameweb (product) — current truth
+- **Product version**: `v3.1.56` in `bobsgameweb/VERSION.md` only. Root `bg/VERSION.md` `2.1.100` is the retired workspace-bundle line.
+- **THE bob's game** = `bobsgameweb` (decision 2026-11-19). `okgame` (C++) and `bobsgameonlinejava` (Java) are **frozen port sources**.
+- Last shipped work (Pi, 2026-12-05→12-10): Daily Challenge, UIVariants A/B harness (dashboard grid/list/comfortable + leaderboard podium/list/bars), LanceDB deploy-leak fix (`server-data/lancedb` + `stripServerData()`), `scripts/run-tests.mjs` CPU-adaptive parallel runner (`fd054c5c`).
+- Full unit suite green: **1880 passed, 0 failed, 43/43 suites**.
+- Deploy: Hetzner Live-Only (`root@5.161.250.43`), frontend `/srv/www/bobsgame.com`, backend `/opt/bobsgameweb`, service `bobsgameweb-server` :6065. **WS host is `ws.bobsgame.com`** (`ws.bobsgameweb.com` is NXDOMAIN typo — never health-check it).
+- Build: `npx vite build` (never `npm run build`) with `VITE_SERVER_URL=https://ws.bobsgame.com VITE_COPY_PUBLIC_DIR=false`. Deploy with `BACKEND_FORCE_TAR=1`. Never `cp -r` the full site (fills VPS disk).
+
+### Open items (priority)
+1. `OPENAI_API_KEY` unset on Hetzner (`/etc/bobsgameweb-server.env`) — NPC dialogue stays deterministic. **Needs Robert.**
+2. Which UIVariants layouts become default — **user taste call**, do not silently promote.
+3. GitHub Dependabot 56 vulns (38 high) on bobsgameweb default branch — dedicated audit pass, do not mix into feature work.
+4. Settings grouped-vs-flat UIVariants variant — deferred (hard-coded layout offsets; fragile). Prefer other surfaces first.
+5. Tier 3: IDEAS #7 BQt Native Bridge (C++).
+
+### Constraints (do not regress)
+- No local servers. Verify only `https://bobsgame.com/` + `https://ws.bobsgame.com/healthz`.
+- Never kill processes by name; never close user browser tabs; archive rather than delete.
+- `UIVariants.ts` must use hand-rolled `??`/optional-call syntax (Node `tsx` test runner cannot parse `??`/`?.` output).
+- `MainMenuScene`: no nested/negation ternaries (biome blockers).
+- Version bump flow: `bobsgameweb/VERSION.md` first, sync `server/VERSION.md`, CHANGELOG, commit `vX.Y.Z: ...`, then deploy + verify.
+
 **Recurring loop**: cron job `8ba45761`, every 15 minutes, prompt "please continue to proceed as you advise" (permanent, skips while a run is active)
 
+## Prior Session Summary — v3.0.88 to v3.0.96 (2026-12-05, Pi)
+
+### Robustness Hardening (v3.0.88-v3.0.92)
+- **FP bug fix**: OverdriveBattle spell charge accumulated to 0.999... never reaching 1.0 — epsilon threshold fix
+- **148 new tests** (OverdriveBattle 53, TournamentSpectator 53, CartridgeShare 42) + batch runner scripts/run-tests.sh
+- **try/catch error handling** in PuzzleScene/BattleScene OverdriveBattle bridges
+- **Input validation**: TournamentSpectator (duplicate IDs, empty names, invalid winners), OverdriveBattle (NaN clamping, config safety ranges)
+- **Security**: CartridgeShare size limits (512KB encoded cap, 2MB raw JSON decompression bomb guard)
+- **Backend heartbeat**: stale connection cleanup (90s timeout, 30s sweep, socket.use() middleware)
+
+### IDEAS.md Feature Implementation (v3.0.93-v3.0.96)
+- **v3.0.93**: ReplayScrubber (frame-accurate scrubbing, takeover mode) + GhostRacePlayer (Sprint ghost racing) — IDEAS.md #9
+- **v3.0.94**: WebGPULighting (WGSL deferred point-light shader, normal maps, soft shadows, torch flicker) — IDEAS.md #5
+- **v3.0.95**: SharedArrayBufferRing (zero-copy worker ring for 100-player rooms, SharedArrayBuffer + ArrayBuffer fallback) — IDEAS.md #6
+- **v3.0.96**: PuzzleScene integration — ghost race in Sprint mode, shared grid ring in multiplayer
+
+### IDEAS.md Status: 9/10 complete
+All wired into game loop except #7 (BQt Native Bridge — C++ side effort).
+
+### Key Findings
+- TypeScript tests run via npx tsx (not vitest) — custom assert helpers in src/__tests__/
+- Run all tests: `node scripts/run-tests.mjs` (parallel; bash `scripts/run-tests.sh` is the older wrapper)
+- Full suite: 1,808+ tests, 0 failures across 38+ suites (now 1880 / 43 suites as of v3.1.56)
+- Root repo (bg) steamworks SDK objects were the `git status` walk failure — fixed 2026-12-10 (see above), not a re-clone.
 **Last Updated**: 2026-07-08
 **Version**: 2.1.96
 
@@ -25,7 +83,7 @@
 
 ## What changed this session (2026-11-13)
 
-### Dashboard consolidation — completed audit
+### Dashboard consolidation â€” completed audit
 `bobsgameweb/src/renderer/scenes/MainMenuScene.ts` is the single consolidated
 dashboard: 4 high-value categories (Play Games / Creation & Editors /
 Community & Progress / System & Engine), every item with a label, description,
@@ -35,14 +93,14 @@ buttons. Audited all 42 scene files against it.
 Reachable only in-world before this session, now on the dashboard with
 labels + tooltips + prefetch (all use their built-in DEFAULT data, so they
 open standalone safely):
-- Inventory & Equipment, Shop & Trading, Skill Tree → Play
-- Quest Log → Community (Quest Journal remains the story diary; labels now say so)
+- Inventory & Equipment, Shop & Trading, Skill Tree â†’ Play
+- Quest Log â†’ Community (Quest Journal remains the story diary; labels now say so)
 
 Still intentionally not a dashboard entry: BattleScene (needs live
 player/enemy CombatComponents; combat is covered by Arena + Boss Rush),
 Splash/GameOver/TournamentResults/PauseOverlay (flow scenes, not destinations).
 
-### System tray — where it is and what it does
+### System tray â€” where it is and what it does
 Location: Electron main process, `bobsgameweb/src/main/index.ts`
 (`createTray`/`updateTrayMenu`), bridge in `src/main/preload.ts`. It exists
 and is sensible: single-instance lock, close-to-tray, double-click toggles
@@ -64,13 +122,13 @@ environment (npm TLS block below), so the tray is typechecked
 - Web preview (built dist) on http://localhost:3000 : HTTP 200.
 - AI proxy `node server/ai_proxy.js` on 8080: running ("Server running on http://localhost:8080").
 - Production: `https://bobsgame.com/` 200; `https://ws.bobsgame.com/healthz`
-  ok but version **3.0.10** — production is well behind local 3.0.34.
-- Local WS server on 6065: **crashes** — `Cannot find package 'socket.io'`
+  ok but version **3.0.10** â€” production is well behind local 3.0.34.
+- Local WS server on 6065: **crashes** â€” `Cannot find package 'socket.io'`
   (`server/node_modules` never installed). `npm install` retried twice and
   fails with `ERR_SSL_TLSV1_ALERT_PROTOCOL_VERSION` against
   registry.npmjs.org in this environment. Not circumvented.
 - Electron launch: stops at "Downloading Electron binary..." (same npm block).
-- Tests: 34 files in `src/__tests__/` cannot run — no vitest installed, no
+- Tests: 34 files in `src/__tests__/` cannot run â€” no vitest installed, no
   `test` script in package.json.
 - Java 21.0.12 + `bobsgameonlinejava/gradlew` present (build not run).
   `okgame/` (C++) is registered in `.gitmodules` but not cloned here.
@@ -94,20 +152,20 @@ Logs from this session: `bobsgameweb/logs/local-{ws,ai,web,electron}*.log`.
 run local servers.** The session-started vite preview (3000) and AI proxy
 (8080) were stopped on request and ports verified free. Deploy live to
 Hetzner production only, when possible, and verify via
-`https://bobsgame.com/` and `https://ws.bobsgame.com/healthz` — never via
+`https://bobsgame.com/` and `https://ws.bobsgame.com/healthz` â€” never via
 localhost servers.
 
 ### Scripts & docs governance
 - New index: `docs/SCRIPTS_INVENTORY.md` (canonical deploy/build/run paths).
 - Legacy root porting scripts backed up **nondestructively** to
   `archive/scripts-legacy-2026-11-13/` (originals kept; docs reference them).
-- Version collision documented: changelog held out-of-order 2.1.96–2.1.99
+- Version collision documented: changelog held out-of-order 2.1.96â€“2.1.99
   entries while VERSION.md said 2.1.95. Umbrella is now **2.1.100**.
 - Open items are itemized at the top of `TODO.md`.
 
 ### Coordination
 MS Edge CDP on port 9222 is live (Edge 157). Pages present include
-muse.ai ("Chat — Bobbi"), ChatGPT, and Gemini tabs. This session identified
+muse.ai ("Chat â€” Bobbi"), ChatGPT, and Gemini tabs. This session identified
 itself in this handoff as **muse-wonder-1.0 in Muse Code in
 C:\Users\hyper\workspace\bg on laptop**; no messages were injected into the
 other agents' chats this session.
@@ -123,7 +181,7 @@ other agents' chats this session.
 ## Deployed to Hetzner production (2026-11-13, after the audit above)
 Per the user's "no local servers, deploy live only" constraint, the verified
 build was deployed straight to the VPS (SSH via `root@5.161.250.43`;
-`ws.bobsgame.com` SSH does not answer on port 22 — both sites share this host):
+`ws.bobsgame.com` SSH does not answer on port 22 â€” both sites share this host):
 - Remote backups kept: `/srv/www/bobsgame.com_backup_20261113`,
   `/opt/bobsgameweb/server_backup_20261113`.
 - Frontend: fresh `tsc` (0 errors) + `vite build`, uploaded to
@@ -145,14 +203,14 @@ build was deployed straight to the VPS (SSH via `root@5.161.250.43`;
 - Pushed: bobsgameweb `main` = `e745e243` (cherry-picked via temp worktree;
   local dirty tree untouched), root re-pinned to it.
 
-## Live verification + fixes (2026-11-13, later — headless Edge/CDP, screenshots in `%TEMP%\bg-verify\`)
-Drove the real prod game (`https://bobsgame.com/#menu` — the dashboard's
+## Live verification + fixes (2026-11-13, later â€” headless Edge/CDP, screenshots in `%TEMP%\bg-verify\`)
+Drove the real prod game (`https://bobsgame.com/#menu` â€” the dashboard's
 public route; the bare URL boots straight into the RPG world) at 1280x720,
-56–57 FPS, zero page errors in the final passes:
-- Dashboard renders as designed; Demo Battle starts; ATTACK (60→49 HP),
-  MAGIC/Lightning (49→15), ITEMS heal (99→100, "Restored 30 HP"), VICTORY
+56â€“57 FPS, zero page errors in the final passes:
+- Dashboard renders as designed; Demo Battle starts; ATTACK (60â†’49 HP),
+  MAGIC/Lightning (49â†’15), ITEMS heal (99â†’100, "Restored 30 HP"), VICTORY
   ("VICTORY! Enemy defeated.", enemy 0/60, "Warrior's Path" achievement),
-  exit back to dashboard, FLEE → dashboard. All observed on screenshots.
+  exit back to dashboard, FLEE â†’ dashboard. All observed on screenshots.
 - **Defeat is unreachable in the demo battle by balance**: enemy deals
   3 (special ~4) per hit vs 100 player HP while the player kills it in
   ~6 hits (~15 damage taken max). Needs a stronger demo enemy to demo.
@@ -163,7 +221,7 @@ public route; the bare URL boots straight into the RPG world) at 1280x720,
   assigned in the constructor; `refreshUI()` threw on `.inventory`. Fixed at
   the root (`this.shopConfig = config`), added regression test
   `src/__tests__/shop-config.test.ts` (authored + typechecked; cannot run
-  until `tsx` is installable — same npm block). Shop now renders live.
+  until `tsx` is installable â€” same npm block). Shop now renders live.
 - **Play tab overflowed 720p** (14 items, last row clipped): rows compact
   automatically when a category exceeds 6 rows. Battle menu also raised
   clear of the page footer so FLEE is fully visible. All live on prod.
@@ -171,20 +229,20 @@ public route; the bare URL boots straight into the RPG world) at 1280x720,
   keyboard nav) and CDP mouse events never fired Pixi handlers in any pass
   (keyboard input works everywhere). Worth a real-mouse check + keyboard
   support for the pause menu.
-- Deployed with per-deploy VPS backups (`*_backup_20261113` … `e`).
+- Deployed with per-deploy VPS backups (`*_backup_20261113` â€¦ `e`).
 
-## Quit-to-Menu chain — fully fixed (2026-11-14)
+## Quit-to-Menu chain â€” fully fixed (2026-11-14)
 Four stacked defects, each proven by screenshot/console before fixing:
-mouse-only pause menu → added keyboard nav; Enter consumed by an earlier
-`isActionPressed()` read → pause input moved to the top of `onUpdate`;
-`Scene.onExit` removed the container only after `destroy()` → removal-first
-+ try/catch; and the black-screen root cause — `WorldScene` repoints the
+mouse-only pause menu â†’ added keyboard nav; Enter consumed by an earlier
+`isActionPressed()` read â†’ pause input moved to the top of `onUpdate`;
+`Scene.onExit` removed the container only after `destroy()` â†’ removal-first
++ try/catch; and the black-screen root cause â€” `WorldScene` repoints the
 shared `Camera` at its own container (`setContainer(this.worldContainer)`),
 that container is destroyed on exit, and `Game` calls `camera.update()`
 every frame, throwing forever and starving the Pixi renderer. Guard:
 `Camera.updateContainer` returns when the container is destroyed.
-Final proof on prod: Esc → ▼▼▼ Quit → dashboard renders, **zero page
-errors** (screenshots `%TEMP%\bg-verify\y4-*.png`, main chunk `VCQS5bVF` →
+Final proof on prod: Esc â†’ â–¼â–¼â–¼ Quit â†’ dashboard renders, **zero page
+errors** (screenshots `%TEMP%\bg-verify\y4-*.png`, main chunk `VCQS5bVF` â†’
 current). Also note: the pause `Enter` fix commit (`b97d50ea` on origin)
 includes the previously deployed-but-uncommitted WorldScene 3.0.34 WIP, so
 the repo now matches what prod already ran.
@@ -194,15 +252,15 @@ one frontend + one backend. Never `cp -r` the 3.4 GB site per deploy again.
 
 ## Settings consolidation + defeat (2026-11-14)
 - Dashboard System tab now has ONE "Settings & Options" entry
-  (SettingsScene). OptionsScene is reached via its "Graphics & Haptics →"
+  (SettingsScene). OptionsScene is reached via its "Graphics & Haptics â†’"
   button (pointerdown; CDP-synthesized clicks never fire Pixi handlers in
   headless testing, so the link is verified by render + shared handler
   pattern, not a headless click). Live-verified renders.
 - Demo Battle enemy retuned (HP 90 / ATK 17 / DEF 4): defeat verified live
-  (defend-spam → HP 0/100 → auto-exit to dashboard); the literal
+  (defend-spam â†’ HP 0/100 â†’ auto-exit to dashboard); the literal
   "DEFEAT... You collapse." banner sits in a ~1s window between frames and
-  was not isolated in a screenshot — HP 0 frame + dashboard exit captured.
-- Screenshots for all passes: `%TEMP%\bg-verify\` (a–z, s–, d– series).
+  was not isolated in a screenshot â€” HP 0 frame + dashboard exit captured.
+- Screenshots for all passes: `%TEMP%\bg-verify\` (aâ€“z, sâ€“, dâ€“ series).
 
 ## Next steps (priority order)
 1. Restore npm registry access (or run on an unrestricted machine):
@@ -212,3 +270,4 @@ one frontend + one backend. Never `cp -r` the 3.4 GB site per deploy again.
 3. Push bobsgameweb `e72495cf` once GitHub auth is renewed in this environment.
 4. Optional: demo-battle dashboard entry; merge Options/Settings scenes.
 5. Clone/build `okgame` (C++) separately; run the Java gradle build.
+
