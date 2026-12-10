@@ -1,6 +1,6 @@
 ﻿# HANDOFF: bob's game Omni-Workspace
 **Last Updated**: 2026-12-10
-**Version**: 2.1.100 (umbrella) / bobsgameweb **v3.1.59** (product version lives only in `bobsgameweb/VERSION.md`)
+**Version**: 2.1.100 (umbrella) / bobsgameweb **v3.1.60** (product version lives only in `bobsgameweb/VERSION.md`)
 **Session agent**: MiMo / fleet autopilot in C:\Users\hyper\workspace\bg
 
 ## Session Summary â€” 2026-12-10 (MiMo resume after Pi quota death)
@@ -15,9 +15,9 @@
 - Removed tracked junk already gone from disk (`.chunkhound/db`, `.pi/tasks/...`, `_Project.txt`, `metamcp.db`) and the leftover `steamworks_sdk_164` tree (binary SDK zip + extracted tools).
 
 ### bobsgameweb (product) â€” current truth
-- **Product version**: `v3.1.59` in `bobsgameweb/VERSION.md` only. Root `bg/VERSION.md` `2.1.100` is the retired workspace-bundle line.
+- **Product version**: `v3.1.60` in `bobsgameweb/VERSION.md` only. Root `bg/VERSION.md` `2.1.100` is the retired workspace-bundle line.
 - **THE bob's game** = `bobsgameweb` (decision 2026-11-19). `okgame` (C++) and `bobsgameonlinejava` (Java) are **frozen port sources**.
-- Last shipped work (2026-12-10): lighting preference (v3.1.57), inventory.layout UIVariants third surface (v3.1.58, `3a06baa6`), Dependabot runtime security pass (v3.1.59, `728aa96e`), multi-hop chunk verifier, BOM-safe VERSION parse. Prior: Daily Challenge, UIVariants harness (dashboard/leaderboard/inventory), LanceDB deploy-leak fix, parallel test runner (`fd054c5c`).
+- Last shipped work (2026-12-10): lighting preference (v3.1.57), inventory.layout UIVariants third surface (v3.1.58, `3a06baa6`), Dependabot runtime security pass (v3.1.59, `728aa96e`), help.layout UIVariants fourth surface (v3.1.60, `da3a934d`), multi-hop chunk verifier, BOM-safe VERSION parse. Prior: Daily Challenge, UIVariants harness (dashboard/leaderboard/inventory), LanceDB deploy-leak fix, parallel test runner (`fd054c5c`).
 - Full unit suite green: **1880 passed, 0 failed, 43/43 suites**.
 - Deploy: Hetzner Live-Only (`root@5.161.250.43`), frontend `/srv/www/bobsgame.com`, backend `/opt/bobsgameweb`, service `bobsgameweb-server` :6065. **WS host is `ws.bobsgame.com`** (`ws.bobsgameweb.com` is NXDOMAIN typo â€” never health-check it).
 - Build: `npx vite build` (never `npm run build`) with `VITE_SERVER_URL=https://ws.bobsgame.com VITE_COPY_PUBLIC_DIR=false`. Deploy with `BACKEND_FORCE_TAR=1`. Never `cp -r` the full site (fills VPS disk).
