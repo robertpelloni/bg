@@ -1,7 +1,14 @@
 # HANDOFF: bob's game Omni-Workspace
-**Last Updated**: 2026-12-10
+**Last Updated**: 2026-12-19
 **Version**: 2.1.100 (umbrella) / bobsgameweb **v3.1.62** (product version lives only in `bobsgameweb/VERSION.md`)
 **Session agent**: MiMo / fleet autopilot in C:\Users\hyper\workspace\bg
+
+## Prompt adoption v3 transition — 2026-12-19
+
+- Caught up from this file + MEMORY/TODO/BUILDER-PROMPT/prompts.txt; sync-merged `origin/master` (no conflicts) and pushed (`b15106c5`).
+- `prompt-cycle.txt` is the per-tick canonical builder prompt (LF, 13,170 bytes, SHA-256 `eadb1ac0…` verified). Owner-declared v3 hash `33c2adec…` **not reproducible** from local bytes — recorded in `report.md`, not force-resolved.
+- Builder loop cron `f531420b` `*/30` (29m rounded to 30m). Full transition + secrets-location + portfolio snapshot: **`report.md`**.
+- Deploy of bobsgameweb still **BLOCKED-ON-ROBERT**. Live remains v3.1.60. Disk `bobsgameweb/VERSION.md` reads v3.1.68 — drift vs this file's v3.1.62 notes.
 ## Session Summary - 2026-12-10 (fleet cycle 1 - gates wired, deploy held)
 
 - **v3.1.62 (local, NOT deployed)**: mobile/whitelabel UIParity gates - MainMenuScene card
