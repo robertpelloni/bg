@@ -8,7 +8,7 @@
 - Caught up from this file + MEMORY/TODO/BUILDER-PROMPT/prompts.txt; sync-merged `origin/master` (no conflicts) and pushed (`b15106c5`).
 - `prompt-cycle.txt` is the per-tick canonical builder prompt (LF, 13,170 bytes, SHA-256 `eadb1ac0…` verified). Owner-declared v3 hash `33c2adec…` **not reproducible** from local bytes — recorded in `report.md`, not force-resolved.
 - Builder loop cron `f531420b` `*/30` (29m rounded to 30m). Full transition + secrets-location + portfolio snapshot: **`report.md`**.
-- Deploy of bobsgameweb still **BLOCKED-ON-ROBERT**. Live remains v3.1.60. Disk `bobsgameweb/VERSION.md` reads v3.1.68 — drift vs this file's v3.1.62 notes.
+- Deploy of bobsgameweb still **BLOCKED-ON-ROBERT**. **Live backend verified 3.1.67** (`ws.bobsgame.com/healthz` 2026-12-19) — the old "live is v3.1.60" note is stale. Disk `bobsgameweb/VERSION.md` + `server/VERSION.md` read **v3.1.68** (local commit `9b6d0820`, unpushed).
 ## Session Summary - 2026-12-10 (fleet cycle 1 - gates wired, deploy held)
 
 - **v3.1.62 (local, NOT deployed)**: mobile/whitelabel UIParity gates - MainMenuScene card
