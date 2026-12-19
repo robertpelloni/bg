@@ -1,6 +1,6 @@
 # Builder Loop Report — bg portfolio
 
-**Last Updated**: 2026-12-19 (builder-loop tick)
+**Last Updated**: 2026-12-19T15:57Z (builder-loop tick)
 **Session**: MiMo fleet autopilot, `C:\Users\hyper\workspace\bg`
 **Canonical cycle file**: `prompt-cycle.txt` (read each tick)
 
@@ -32,15 +32,21 @@
 
 ---
 
-## Portfolio snapshot (this tick)
+## Portfolio snapshot (updated 2026-12-19 15:57Z tick)
 
 | Tier | Project | State |
 |------|---------|-------|
-| T1 | `bobsgameweb` (canonical product) | Live **v3.1.60** (Hetzner). Local notes referenced **v3.1.62** UIParity gates (66/66 tests) **undeployed**. `bobsgameweb/VERSION.md` on disk now reads **v3.1.68** — version drift vs HANDOFF; needs a submodule catch-up pass before any deploy claim. |
+| T1 | `bobsgameweb` (canonical product) | Live **v3.1.60** (Hetzner). Local `main` is **ahead 1** of `origin/main`: `9b6d0820` **v3.1.68** `settings.layout` UIVariants (compact/tabs/sidebar) + `settings-layout.test.ts`. **verified this tick:** `node scripts/run-tests.mjs --filter settings-layout` → 13 passed / 0 failed; `npx tsc --noEmit` clean. **NOT pushed** — standing hold "never push / never deploy" outranks the ladder. On-disk drift vs HANDOFF (v3.1.62 notes) is real; HANDOFF still describes the earlier UIParity gates. |
 | T2 | `bobsgameonlinejava` | Prior cycle: gradle build+tests pass at `61629d3`. Not re-verified this tick. |
-| T2 | umbrella docs / submodule pins | Synced this tick (root `master`). |
-| T3 | `okgame` (C++/SDL3) | Long-horizon port; game target still does not compile at tip (upstream half-finished shared_ptr refactor). Never starve — leave baseline only. |
+| T2 | umbrella docs / loop | `report.md` / `prompt-cycle.txt` / HANDOFF transition committed and pushed on root `master`. |
+| T3 | `okgame` (C++/SDL3) | Long-horizon port; game target still does not compile at tip. Baseline only. |
 | Gate | `steamworks_sdk_164` / staging | Reference-staging only — no build cycles. |
+
+### bobsgameweb dirty-tree findings (this tick)
+
+- `submodules/bobui`: mass **deletions** of large 3rd-party/test/unicode data files plus modified nested `submodules/juce` and `submodules/ultimatepp`. Looks like intentional slimming, **not** dropped feature work — **not force-resolved, not restored, not committed**. Named here so nothing is stranded silently. Needs a human (or a later dedicated pass) to decide keep-vs-restore before any bobui pin bump.
+- `scripts/_tmp_uiparity_doc.cjs` (973 bytes, 2026-12-11): leftover one-shot `UI_PARITY.md` editor. Harmless; leave in place (nondestructive hygiene — no delete this tick).
+- One UI note: `SettingsScene.ts` documents `settings.layout` as rendering **the SAME sections three ways** (compact/tabs/sidebar). That is organizing, not hiding — consistent with the Dec 18 22:41 One UI by Default ruling. **No feature was found gated behind Simple/Advanced.**
 
 ---
 
@@ -55,7 +61,7 @@
 
 ## Next actions
 
-1. Reconcile builder prompt **v3** hash `33c2adec…` (need the exact v3 bytes from Robert / owning side chat).
-2. Submodule catch-up on `bobsgameweb` (`v3.1.68` on disk vs `v3.1.62` in HANDOFF) — inspect, do not deploy.
-3. When deploy hold lifts: dual-agent E2E (Edge CDP + Muse.ai) then versioned deploy.
+1. **Robert:** reconcile builder prompt **v3** hash `33c2adec…` (need the exact v3 bytes), and rule on **push/deploy hold** for `bobsgameweb` `9b6d0820` (v3.1.68) — checks pass locally, ladder would push, standing hold says don't.
+2. **Robert:** bobui working tree (mass data deletions + juce/ultimatepp mods) — keep slimmed or restore?
+3. When hold lifts: push v3.1.68+, dual-agent E2E (Edge CDP + Muse.ai), then versioned deploy (live is v3.1.60).
 4. Vault: rotate `OPENROUTER_API_KEY` out of `.env` (location only; values never in chat/repo).
