@@ -1,7 +1,17 @@
-﻿# HANDOFF: bob's game Omni-Workspace
+# HANDOFF: bob's game Omni-Workspace
 **Last Updated**: 2026-12-10
-**Version**: 2.1.100 (umbrella) / bobsgameweb **v3.1.60** (product version lives only in `bobsgameweb/VERSION.md`)
+**Version**: 2.1.100 (umbrella) / bobsgameweb **v3.1.62** (product version lives only in `bobsgameweb/VERSION.md`)
 **Session agent**: MiMo / fleet autopilot in C:\Users\hyper\workspace\bg
+## Session Summary - 2026-12-10 (fleet cycle 1 - gates wired, deploy held)
+
+- **v3.1.62 (local, NOT deployed)**: mobile/whitelabel UIParity gates - MainMenuScene card
+  filter now `UISurface.allows(UIParity.visible(tier), requires)`; `MenuItem.requires`;
+  whitelabel BrandTokens drive header logoText/accent; compact density caps grid at 2 columns.
+  surface-gates.test.ts **66/66**; typecheck clean. **Deploy BLOCKED-ON-ROBERT** (fleet standing
+  hold: never push / never deploy). Live remains v3.1.60.
+- **Pi autopilot `0TCEf_1B6X` ("do all") is dead** - newest `bg` Pi session is a day of
+  `stopReason:"error"` turns from `mimo-v2.6-pro`. Nothing shipped from that loop.
+- `git status` at root times out under load; `git log` works.
 
 ## Session Summary â€” 2026-12-10 (MiMo resume after Pi quota death)
 
